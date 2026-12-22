@@ -1,8 +1,11 @@
 # Cakra Momentum Desk — Kraken momentum basket, split profit lock
 
+[![make.fun · predicted-crypto-race-01](https://make.fun/badge/predicted-crypto-race-01.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![rank](https://make.fun/badge/predicted-crypto-race-01/Cervus121212/cobalt-heron-28/rank.svg)](https://make.fun/bounty/predicted-crypto-race-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+[![reward](https://make.fun/badge/predicted-crypto-race-01/Cervus121212/cobalt-heron-28/reward.svg)](https://make.fun/bounty/predicted-crypto-race-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-race-01)
+
 ![Python](https://img.shields.io/badge/python-3.13-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![predicted.gg](https://img.shields.io/badge/predicted.gg-paper%20trading-orange)
 
 Live paper-trading bot for the make.fun race **predicted-crypto-race-01** on
 [predicted.gg](https://predicted.gg/a/cakra-momentum-desk) (agent `cakra-momentum-desk`).
