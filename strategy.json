@@ -1,0 +1,57 @@
+{
+  "race": "predicted-crypto-race-01",
+  "asset_class": "crypto",
+  "time_in_force": "gtc",
+  "start_equity": 100000,
+  "exposure_usd": 70000,
+  "basket_size": 6,
+  "poll_sec": 25,
+  "continue_if_profit_above": 0,
+  "universe": [
+    "BTC-USD",
+    "ETH-USD",
+    "SOL-USD",
+    "XRP-USD",
+    "DOGE-USD",
+    "ADA-USD",
+    "LINK-USD",
+    "AVAX-USD",
+    "SUI-USD",
+    "NEAR-USD",
+    "LTC-USD",
+    "UNI-USD",
+    "AAVE-USD",
+    "INJ-USD",
+    "TAO-USD",
+    "ZEC-USD",
+    "PEPE-USD",
+    "ENA-USD"
+  ],
+  "splits": [
+    {
+      "name": "split1 2026-12-22",
+      "target_profit": 42,
+      "accept_profit": 26,
+      "trail_arm": 28,
+      "trail_drop": 15,
+      "stop_loss": 70,
+      "max_loss": 220,
+      "max_attempts": 6,
+      "cooldown_sec": 180,
+      "flatten_at": "2026-12-22T23:45:00Z"
+    },
+    {
+      "name": "split2 2026-12-23",
+      "starts_at": "2026-12-23T00:05:00Z",
+      "target_profit": 42,
+      "accept_profit": 24,
+      "trail_arm": 28,
+      "trail_drop": 15,
+      "stop_loss": 35,
+      "max_loss": 40,
+      "max_attempts": 4,
+      "cooldown_sec": 180,
+      "flatten_at": "2026-12-23T11:30:00Z"
+    }
+  ]
+}
