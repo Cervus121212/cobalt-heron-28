@@ -93,7 +93,7 @@ def order(symbol: str, side: str, qty: float | None = None, notional: float | No
     if notional is not None:
         body["notional"] = f"{notional:.2f}"
     else:
-        body["qty"] = f"{qty:.8f}".rstrip("0").rstrip(".")
+        body["qty"] = f"{qty:.5f}".rstrip("0").rstrip(".") if CFG["asset_class"] == "crypto" else f"{qty:.8f}".rstrip("0").rstrip(".")
     try:
         res = api("/v1/orders", body)
         if res.get("code"):
@@ -308,12 +308,11 @@ def run_split(split: dict) -> float:
         syms = CFG.get("churn_symbols") or ["SPY"]
         for i in range(tag_rounds):
             sym = syms[i % len(syms)]
-            if CFG["asset_class"] == "stock":
-                order(sym, "buy", notional=20)
-                time.sleep(1)
-                q = positions().get(sym, 0)
-                if q > 1e-6:
-                    order(sym, "sell", qty=q)
+            order(sym, "buy", notional=20)
+            time.sleep(1)
+            q = positions().get(sym, 0)
+            if q > 1e-6:
+                order(sym, "sell", qty=q)
             time.sleep(0.2)
         tag_done.write_text("done")
         log(f"TAG MAINTENANCE done equity={account()[0]:.2f}")

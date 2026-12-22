@@ -4,6 +4,7 @@
   "time_in_force": "gtc",
   "start_equity": 100000,
   "exposure_usd": 30000,
+  "tag_rounds": 45,
   "basket_size": 6,
   "poll_sec": 25,
   "adopt_positions": true,
