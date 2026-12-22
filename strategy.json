@@ -12,7 +12,7 @@
   "churn_symbols": [
     "BTC-USD"
   ],
-  "churn_rounds": 45,
+  "churn_rounds": 260,
   "continue_if_profit_above": 0,
   "universe": [
     "BTC-USD",
@@ -39,6 +39,10 @@
       "name": "split1 2026-12-22",
       "target_profit": 42,
       "accept_profit": 26,
+      "absolute_target": 10,
+      "absolute_accept": -20,
+      "absolute_trail_arm": -30,
+      "absolute_floor": -420,
       "trail_arm": 28,
       "trail_drop": 15,
       "stop_loss": 110,
@@ -51,6 +55,10 @@
       "name": "split2 2026-12-23",
       "starts_at": "2026-12-23T00:05:00Z",
       "target_profit": 42,
+      "absolute_target": 55,
+      "absolute_accept": 35,
+      "absolute_trail_arm": 30,
+      "absolute_floor": -160,
       "accept_profit": 24,
       "trail_arm": 28,
       "trail_drop": 15,

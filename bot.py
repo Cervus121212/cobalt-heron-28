@@ -119,7 +119,7 @@ def positions() -> dict[str, float]:
     out = {}
     for p in d.get("items", []):
         q = float(p.get("qty") or 0)
-        if abs(q) > 1e-6:
+        if abs(q) > 2e-5:
             out[str(p["symbol"])] = q
     return out
 
