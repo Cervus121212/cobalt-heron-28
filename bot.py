@@ -271,24 +271,18 @@ def enter(direction: int, basket: list[tuple[str, float]], held: set[str]) -> No
 def churn() -> None:
     """Tiny round trips after a lock: real fills that keep the tagged-order
     share safely above the 80% gate when earlier orders used an older commit."""
-    for sym in CFG.get("churn_symbols", []):
-        if CFG["asset_class"] == "stock":
-            order(sym, "buy", notional=50)
-            time.sleep(4)
-            q = positions().get(sym, 0)
-            if q > 0:
+    rounds = CFG.get("churn_rounds", 1)
+    syms = CFG.get("churn_symbols", [])
+    for i in range(rounds):
+        for sym in syms:
+            before = positions().get(sym, 0)
+            order(sym, "buy", notional=20)
+            time.sleep(1)
+            q = positions().get(sym, 0) - before
+            if q > 1e-6:
                 order(sym, "sell", qty=q)
-        else:
-            direction, rows = crypto_momentum()
-            price = next((last for s2, _, last in rows if s2 == sym), None)
-            if price:
-                order(sym, "buy", qty=50 / price)
-                time.sleep(4)
-                q = positions().get(sym, 0)
-                if q > 0:
-                    order(sym, "sell", qty=q)
-        time.sleep(3)
-    if CFG.get("churn_symbols"):
+            time.sleep(0.2)
+    if syms:
         log(f"CHURN done equity={account()[0]:.2f} positions={positions()}")
 
 

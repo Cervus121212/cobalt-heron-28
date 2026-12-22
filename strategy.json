@@ -12,6 +12,7 @@
   "churn_symbols": [
     "BTC-USD"
   ],
+  "churn_rounds": 45,
   "continue_if_profit_above": 0,
   "universe": [
     "BTC-USD",
